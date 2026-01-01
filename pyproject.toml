@@ -1,7 +1,7 @@
 [project]
 name = "migrate-sqlite-to-pg"
 version = "0.1.0"
-description = "SQLite to PostgreSQL migration tool for one-api database"
+description = "SQLite to PostgreSQL migration tool for one-api/new-api database"
 requires-python = ">=3.10"
 dependencies = [
     "psycopg2-binary>=2.9.11",
