@@ -178,7 +178,15 @@ def migrate(sqlite_db, pg_conn):
     print("✅ 数据、主键、索引、外键迁移完成！")
 
 
-if __name__ == "__main__":
+def main():
+    """CLI entrypoint for the migration tool."""
+    if not SQLITE_DB_PATH:
+        print("❌ 错误: 请设置环境变量 SQLITE_DB_PATH")
+        return 1
+    if not PG_DSN:
+        print("❌ 错误: 请设置环境变量 PG_DSN")
+        return 1
+
     # 连接 SQLite
     sqlite_db = sqlite3.connect(SQLITE_DB_PATH)
     sqlite_db.execute("PRAGMA foreign_keys=ON;")
@@ -191,3 +199,9 @@ if __name__ == "__main__":
     finally:
         sqlite_db.close()
         pg_conn.close()
+
+    return 0
+
+
+if __name__ == "__main__":
+    exit(main())

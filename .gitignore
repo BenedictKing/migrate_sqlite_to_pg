@@ -46,3 +46,4 @@ Thumbs.db
 
 .autoenv*
 *.lock
+.snow/
